@@ -7,7 +7,9 @@ import { useEffect, useRef, useState } from "react";
 const suggestions = ["diesel injector", "generator fuel", "stored fuel", "oil conditioner", "where to buy", "emissions"];
 
 /** Site search launcher using the native <dialog> (built-in focus trap + Escape). */
-export function SearchDialog() {
+export const OPEN_SEARCH_EVENT = "open-site-search";
+
+export function SearchDialog({ hideTrigger = false }: { hideTrigger?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -21,8 +23,16 @@ export function SearchDialog() {
         requestAnimationFrame(() => input.current?.focus());
       }
     };
+    const onOpen = () => {
+      ref.current?.showModal();
+      requestAnimationFrame(() => input.current?.focus());
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+    };
   }, []);
 
   function open() {
@@ -32,14 +42,14 @@ export function SearchDialog() {
   function go(term: string) {
     if (!term.trim()) return;
     ref.current?.close();
-    router.push(`/search?q=${encodeURIComponent(term.trim())}`);
+    router.push(`/x-tend/search?q=${encodeURIComponent(term.trim())}`);
   }
 
   return (
     <>
-      <button type="button" onClick={open} aria-label="Search the site" className="grid size-11 place-items-center text-bone/80 transition-colors hover:text-bone">
+      {!hideTrigger && <button type="button" onClick={open} aria-label="Search the site" className="grid size-14 place-items-center rounded-full bg-ink/25 text-bone/80 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] backdrop-blur-xl transition-colors hover:bg-ink/60 hover:text-bone">
         <Search className="size-5" aria-hidden />
-      </button>
+      </button>}
       <dialog
         ref={ref}
         aria-label="Search"
@@ -49,7 +59,7 @@ export function SearchDialog() {
         <div className="on-dark bg-ink text-bone">
           <form
             role="search"
-            action="/search"
+            action="/x-tend/search"
             onSubmit={(e) => {
               e.preventDefault();
               go(q);

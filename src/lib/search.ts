@@ -24,26 +24,26 @@ export function blocksToText(blocks: Block[]): string {
 const sectionsText = (sections: Section[]) => sections.map((s) => `${s.title} ${blocksToText(s.blocks)}`).join(" ");
 
 const staticPages: SearchDoc[] = [
-  { href: "/where-to-buy", title: "Where to buy X-Tend", kind: "Page", summary: "Stockists in Lagos, Abuja, Port Harcourt and Kano, plus online stores.", body: "stockist shop buy online konga eth10k lagos abuja rivers port harcourt kano" },
-  { href: "/tests-and-testimonials", title: "Tests & testimonials", kind: "Page", summary: "Field-test videos, customer reviews and written testimonials.", body: "video test review testimonial results customers" },
-  { href: "/contact", title: "Contact Milemaster", kind: "Page", summary: "Phone, email and office address in Lekki, Lagos.", body: "contact phone email address office lekki lagos" },
-  { href: "/request-a-quote", title: "Request a quote", kind: "Page", summary: "Tell us about your equipment and fuel volumes for a tailored quotation.", body: "quote price pricing bulk order procurement" },
-  { href: "/about", title: "About X-Tend and Milemaster", kind: "Page", summary: "Three decades of fuel chemistry, supplied in Nigeria by Milemaster.", body: "about company history formulated united states" },
+  { href: "/x-tend/where-to-buy", title: "Where to buy X-Tend", kind: "Page", summary: "Stockists in Lagos, Abuja, Port Harcourt and Kano, plus online stores.", body: "stockist shop buy online konga eth10k lagos abuja rivers port harcourt kano" },
+  { href: "/x-tend/tests-and-testimonials", title: "Tests & testimonials", kind: "Page", summary: "Field-test videos, customer reviews and written testimonials.", body: "video test review testimonial results customers" },
+  { href: "/x-tend/contact", title: "Contact Milemaster", kind: "Page", summary: "Phone, email and office address in Lekki, Lagos.", body: "contact phone email address office lekki lagos" },
+  { href: "/x-tend/request-a-quote", title: "Request a quote", kind: "Page", summary: "Tell us about your equipment and fuel volumes for a tailored quotation.", body: "quote price pricing bulk order procurement" },
+  { href: "/x-tend/about", title: "About X-Tend and Milemaster", kind: "Page", summary: "Three decades of fuel chemistry, supplied in Nigeria by Milemaster.", body: "about company history formulated united states" },
 ];
 
 export const searchIndex: SearchDoc[] = [
   ...products.map((p) => ({
-    href: `/products/${p.slug}`,
+    href: `/x-tend/products/${p.slug}`,
     title: p.name,
     kind: "Product" as const,
     summary: p.summary,
     body: [p.subtitle, p.description, ...p.overview, p.applications, ...p.benefits].join(" "),
   })),
-  ...applications.map((a) => ({ href: `/applications/${a.slug}`, title: a.name, kind: "Application" as const, summary: a.summary, body: `${a.kicker} ${sectionsText(a.sections)}` })),
-  ...industries.map((i) => ({ href: `/industries/${i.slug}`, title: i.name, kind: "Industry" as const, summary: i.summary, body: sectionsText(i.sections) })),
-  ...services.map((s) => ({ href: `/services/${s.slug}`, title: s.name, kind: "Service" as const, summary: s.summary, body: sectionsText(s.sections) })),
-  ...resources.map((r) => ({ href: `/resources/${r.slug}`, title: r.title, kind: "Resource" as const, summary: r.summary, body: sectionsText(r.sections) })),
-  ...faqs.map((f) => ({ href: `/faq#${f.id}`, title: f.question, kind: "FAQ" as const, summary: blocksToText(f.answer).slice(0, 180) + "…", body: blocksToText(f.answer) })),
+  ...applications.map((a) => ({ href: `/x-tend/applications/${a.slug}`, title: a.name, kind: "Application" as const, summary: a.summary, body: `${a.kicker} ${sectionsText(a.sections)}` })),
+  ...industries.map((i) => ({ href: `/x-tend/industries/${i.slug}`, title: i.name, kind: "Industry" as const, summary: i.summary, body: sectionsText(i.sections) })),
+  ...services.map((s) => ({ href: `/x-tend/services/${s.slug}`, title: s.name, kind: "Service" as const, summary: s.summary, body: sectionsText(s.sections) })),
+  ...resources.map((r) => ({ href: `/x-tend/resources/${r.slug}`, title: r.title, kind: "Resource" as const, summary: r.summary, body: sectionsText(r.sections) })),
+  ...faqs.map((f) => ({ href: `/x-tend/faq#${f.id}`, title: f.question, kind: "FAQ" as const, summary: blocksToText(f.answer).slice(0, 180) + "…", body: blocksToText(f.answer) })),
   ...staticPages,
 ];
 

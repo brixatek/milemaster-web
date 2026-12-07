@@ -42,6 +42,8 @@ export const products: Product[] = [
       { value: "2×", label: "diesel detergency requirement" },
       { value: "60 ml", label: "treats one 200 L drum" },
     ],
+    // 60 ml per 200 L = 0.3 ml/L; matches every row of the table below (500 L → 150 ml, 5,000 L → 1.5 L, 20,000 L → 6 L).
+    calculator: { fluidLabel: "Diesel volume (litres)", mlPerLitre: 0.3 },
     dosage: {
       caption: "Treat rate",
       head: ["Diesel volume", "X-Tend Diesel Conditioner"],

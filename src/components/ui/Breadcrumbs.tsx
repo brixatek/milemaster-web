@@ -5,7 +5,7 @@ import { JsonLd } from "./JsonLd";
 export type Crumb = { name: string; href: string };
 
 export function Breadcrumbs({ items, tone = "dark" }: { items: Crumb[]; tone?: "dark" | "light" }) {
-  const all = [{ name: "Home", href: "/" }, ...items];
+  const all = [{ name: "Milemaster", href: "/" }, { name: "X-Tend", href: "/x-tend" }, ...items];
   return (
     <>
       <nav aria-label="Breadcrumb" className={tone === "dark" ? "text-bone/60" : "text-ink/60"}>

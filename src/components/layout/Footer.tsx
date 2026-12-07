@@ -6,11 +6,11 @@ import { Logo } from "@/components/ui/Logo";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="on-dark relative overflow-hidden bg-ink text-bone">
+    <footer className="on-dark relative mt-0 overflow-hidden rounded-t-[2.5rem] bg-ink text-bone md:rounded-t-[3.5rem]">
       <div className="container-x border-b border-bone/10 py-16 md:py-24">
         <div className="grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-7">
-            <p className="eyebrow text-signal">Start a conversation</p>
+            <p className="eyebrow text-signal-bright">Start a conversation</p>
             <p className="display mt-5 text-display-m">
               Measure your baseline.
               <br />
@@ -18,10 +18,10 @@ export function Footer() {
             </p>
           </div>
           <div className="col-span-12 flex flex-col justify-end gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-            <Link href="/request-a-quote" className="inline-flex h-14 items-center justify-center gap-3 bg-signal px-7 font-medium text-white transition-colors hover:bg-signal-deep">
+            <Link href="/x-tend/request-a-quote" className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-signal px-8 font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-colors hover:bg-signal-deep">
               Request a quote <ArrowUpRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/contact" className="inline-flex h-14 items-center justify-center gap-3 border border-bone/25 px-7 transition-colors hover:border-bone">
+            <Link href="/x-tend/contact" className="inline-flex h-14 items-center justify-center gap-3 rounded-full border border-bone/25 px-8 transition-colors hover:border-bone">
               Contact us
             </Link>
           </div>
@@ -54,11 +54,11 @@ export function Footer() {
             <p className="eyebrow mb-4 text-bone/60">Company</p>
             <ul className="space-y-2.5 text-sm">
               {[
-                ["About", "/about"],
-                ["Tests & testimonials", "/tests-and-testimonials"],
-                ["Resources", "/resources"],
-                ["FAQ", "/faq"],
-                ["Where to buy", "/where-to-buy"],
+                ["About", "/x-tend/about"],
+                ["Tests & testimonials", "/x-tend/tests-and-testimonials"],
+                ["Resources", "/x-tend/resources"],
+                ["FAQ", "/x-tend/faq"],
+                ["Where to buy", "/x-tend/where-to-buy"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href!} className="link-underline text-bone/75 hover:text-bone">{label}</Link>
@@ -102,12 +102,12 @@ export function Footer() {
         </address>
       </div>
 
-      <div className="container-x flex flex-col gap-4 border-t border-bone/10 py-8 text-xs text-bone/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="container-x flex flex-col gap-4 border-t border-bone/10 pt-8 pb-28 text-xs text-bone/60 sm:flex-row sm:items-center sm:justify-between">
         <p>© {year} {company.legalName ?? company.name}. All rights reserved.</p>
         <ul className="flex gap-6">
           <li><Link href="/privacy" className="hover:text-bone">Privacy policy</Link></li>
           <li><Link href="/terms" className="hover:text-bone">Terms of use</Link></li>
-          <li><Link href="/search" className="hover:text-bone">Search</Link></li>
+          <li><Link href="/x-tend/search" className="hover:text-bone">Search</Link></li>
         </ul>
       </div>
 

@@ -45,7 +45,7 @@ export function ProductCatalog({ items, applications }: Props) {
 
   return (
     <div>
-      <div className="grid gap-6 border-y border-ink/12 py-6 lg:grid-cols-[auto_1fr_18rem] lg:items-center">
+      <div className="card grid gap-6 p-6 lg:grid-cols-[auto_1fr_18rem] lg:items-center">
         <fieldset>
           <legend className="eyebrow mb-3 text-ink/60">Fuel system</legend>
           <div className="flex flex-wrap gap-2">
@@ -55,7 +55,7 @@ export function ProductCatalog({ items, applications }: Props) {
                 type="button"
                 aria-pressed={fuel === f.key}
                 onClick={() => setFuel(f.key)}
-                className={cn("h-11 border px-4 text-sm transition-colors", fuel === f.key ? "border-ink bg-ink text-bone" : "border-ink/20 hover:border-ink")}
+                className={cn("h-11 rounded-full border px-5 text-sm transition-colors", fuel === f.key ? "border-ink bg-ink text-bone" : "border-ink/15 hover:border-ink")}
               >
                 {f.label}
               </button>
@@ -64,7 +64,7 @@ export function ProductCatalog({ items, applications }: Props) {
         </fieldset>
         <div>
           <label htmlFor="app-filter" className="eyebrow mb-3 block text-ink/60">Application</label>
-          <select id="app-filter" value={app} onChange={(e) => setApp(e.target.value)} className="h-11 w-full border border-ink/20 bg-paper px-3 text-sm lg:max-w-xs">
+          <select id="app-filter" value={app} onChange={(e) => setApp(e.target.value)} className="h-11 w-full rounded-full border border-ink/15 bg-paper px-4 text-sm lg:max-w-xs">
             <option value="all">All applications</option>
             {applications.map((a) => (
               <option key={a.slug} value={a.slug}>{a.name}</option>
@@ -73,7 +73,7 @@ export function ProductCatalog({ items, applications }: Props) {
         </div>
         <div>
           <label htmlFor="product-search" className="eyebrow mb-3 block text-ink/60">Search products</label>
-          <input id="product-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. injector, cetane, seals" className="h-11 w-full border border-ink/20 bg-paper px-3 text-sm placeholder:text-ink/40" />
+          <input id="product-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. injector, cetane, seals" className="h-11 w-full rounded-full border border-ink/15 bg-paper px-4 text-sm placeholder:text-ink/40" />
         </div>
       </div>
 
@@ -82,25 +82,25 @@ export function ProductCatalog({ items, applications }: Props) {
       </p>
 
       {results.length === 0 ? (
-        <div className="mt-8 flex flex-col items-start gap-4 border border-dashed border-ink/20 p-10">
+        <div className="mt-8 flex flex-col items-start gap-4 rounded-[2rem] border border-dashed border-ink/20 p-10">
           <SearchX className="size-8 text-signal" aria-hidden />
           <p className="text-xl font-medium">No products match those filters.</p>
           <button type="button" onClick={() => { setFuel("all"); setApp("all"); setQ(""); }} className="link-underline text-signal">Clear all filters</button>
         </div>
       ) : (
-        <ul className="mt-8 grid gap-px bg-ink/10">
+        <ul className="mt-8 grid gap-4">
           {results.map((p) => (
-            <li key={p.slug} className="bg-paper">
-              <Link href={`/products/${p.slug}`} className="group grid gap-8 py-10 md:grid-cols-[14rem_1fr] lg:grid-cols-[18rem_1fr_16rem] lg:gap-12">
+            <li key={p.slug} className="card overflow-hidden transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-0.5">
+              <Link href={`/x-tend/products/${p.slug}`} className="group grid gap-8 p-6 md:grid-cols-[14rem_1fr] md:p-8 lg:grid-cols-[18rem_1fr_16rem] lg:gap-12">
                 <div className="aspect-square">{p.visual}</div>
                 <div>
-                  <p className="eyebrow text-signal">{p.fuelLabel}</p>
+                  <p className="text-sm font-medium text-signal">{p.fuelLabel}</p>
                   <h2 className="mt-3 text-[clamp(1.75rem,1.4rem+1.4vw,2.75rem)] font-medium transition-colors group-hover:text-signal">{p.name}</h2>
                   <p className="mt-1 text-ink/65">{p.subtitle}</p>
                   <p className="mt-5 max-w-xl text-ink/75">{p.summary}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {p.applications.map((a) => (
-                      <li key={a.slug} className="border border-ink/15 px-2.5 py-1 text-xs text-ink/65">{a.name}</li>
+                      <li key={a.slug} className="rounded-full bg-ink/[0.05] px-3 py-1 text-xs text-ink/65">{a.name}</li>
                     ))}
                   </ul>
                 </div>
