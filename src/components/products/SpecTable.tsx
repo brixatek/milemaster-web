@@ -8,7 +8,7 @@ export function SpecTable({ caption, head, rows }: { caption: string; head: read
           <thead>
             <tr className="bg-ink/[0.04]">
               {head.map((h) => (
-                <th key={h} scope="col" className="px-6 py-4 text-sm font-medium text-ink/60">{h}</th>
+                <th key={h} scope="col" className="px-6 py-4 text-sm font-medium text-ink/65">{h}</th>
               ))}
             </tr>
           </thead>

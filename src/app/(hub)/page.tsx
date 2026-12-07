@@ -202,7 +202,7 @@ function BusinessCard({ business: b, usePhoto }: { business: Business; usePhoto:
       </div>
     </>
   );
-  const cls = "on-dark group relative isolate block h-full overflow-hidden rounded-[1.75rem] bg-ink text-bone shadow-[0_24px_48px_-28px_rgb(12_14_17/0.5)]";
+  const cls = "on-dark group relative isolate block h-full overflow-hidden rounded-[1.75rem] bg-ink text-bone shadow-[0_24px_48px_-28px_rgb(11_26_46/0.5)]";
   return (
     <li data-reveal>
       {live ? (

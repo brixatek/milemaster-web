@@ -21,7 +21,7 @@ type Props = {
 /** Wall-clock timestamp, used for the minimum-fill-time spam check. */
 const timestamp = () => Date.now();
 
-const field = "mt-2 block w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-base shadow-[0_1px_2px_rgb(12_14_17/0.04)] transition-[border-color,box-shadow] placeholder:text-ink/35 hover:border-ink/35 focus:border-ink focus:shadow-[0_0_0_4px_rgb(12_14_17/0.07)] focus:outline-none aria-[invalid=true]:border-signal";
+const field = "mt-2 block w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-base shadow-[0_1px_2px_rgb(11_26_46/0.04)] transition-[border-color,box-shadow] placeholder:text-ink/35 hover:border-ink/35 focus:border-ink focus:shadow-[0_0_0_4px_rgb(11_26_46/0.07)] focus:outline-none aria-[invalid=true]:border-signal";
 
 export function EnquiryForm({ variant = "general", defaultInterests = [], contact }: Props) {
   const id = useId();

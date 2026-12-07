@@ -103,15 +103,15 @@ export default async function ProductPage({ params }: Params) {
             {p.keyFigures.map((f) => (
               <div key={f.label} className="flex flex-col border-ink/8 p-7 max-sm:border-b sm:border-r sm:p-9 sm:last:border-r-0 max-sm:last:border-b-0" data-reveal>
                 <dd className="display order-1 text-[clamp(2.5rem,2rem+2vw,4rem)]">{f.value}</dd>
-                <dt className="order-2 mt-2 text-ink/60">{f.label}</dt>
+                <dt className="order-2 mt-2 text-ink/65">{f.label}</dt>
               </div>
             ))}
           </dl>
-          <p className="mt-4 px-2 text-xs text-ink/55">Figures are as stated on the manufacturer’s data sheet. Results vary with equipment, fuel quality and operating conditions.</p>
+          <p className="mt-4 px-2 text-xs text-ink/65">Figures are as stated on the manufacturer’s data sheet. Results vary with equipment, fuel quality and operating conditions.</p>
         </div>
       </section>
 
-      <ProductTabs items={tabs} ctaHref={quoteHref} />
+      <ProductTabs items={tabs} />
 
       <div className="container-x">
         <Block id="overview" eyebrow="Overview" title={p.subtitle}>
@@ -152,8 +152,8 @@ export default async function ProductPage({ params }: Params) {
             </div>
           )}
           {p.cautions && (
-            <div className="mt-6 flex gap-4 rounded-[1.75rem] bg-amber/15 p-6 shadow-[inset_0_0_0_1px_rgb(233_162_59/0.35)]">
-              <AlertCircle className="size-5 shrink-0 text-[#9a6200]" aria-hidden />
+            <div className="mt-6 flex gap-4 rounded-[1.75rem] bg-signal/8 p-6 shadow-[inset_0_0_0_1px_rgb(211_36_27/0.3)]">
+              <AlertCircle className="size-5 shrink-0 text-signal" aria-hidden />
               <ul className="space-y-1">{p.cautions.map((c) => <li key={c}>{c}</li>)}</ul>
             </div>
           )}

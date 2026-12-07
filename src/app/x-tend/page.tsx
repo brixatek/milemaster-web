@@ -215,7 +215,7 @@ export default function HomePage() {
             <ul className="mt-10 flex flex-wrap gap-2.5">
               {industries.map((ind) => (
                 <li key={ind.slug}>
-                  <Link href={`/x-tend/industries/${ind.slug}`} className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-lg font-medium shadow-[0_0_0_1px_rgb(12_14_17/0.08)] transition-all duration-300 hover:bg-ink hover:text-bone hover:shadow-[0_12px_24px_-12px_rgb(12_14_17/0.5)]">
+                  <Link href={`/x-tend/industries/${ind.slug}`} className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-lg font-medium shadow-[0_0_0_1px_rgb(11_26_46/0.08)] transition-all duration-300 hover:bg-ink hover:text-bone hover:shadow-[0_12px_24px_-12px_rgb(11_26_46/0.5)]">
                     {ind.name}
                     <ArrowUpRight className="size-4 text-ink/40 transition-colors group-hover:text-signal-bright" aria-hidden />
                   </Link>
@@ -229,7 +229,7 @@ export default function HomePage() {
               {resources.slice(0, 4).map((r) => (
                 <li key={r.slug}>
                   <Link href={`/x-tend/resources/${r.slug}`} className="card group block p-6 transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-0.5">
-                    <p className="text-sm text-ink/55">{r.category} · {r.readingMinutes} min read</p>
+                    <p className="text-sm text-ink/65">{r.category} · {r.readingMinutes} min read</p>
                     <p className="mt-2 font-display text-2xl font-medium tracking-tight transition-colors group-hover:text-signal">{r.title}</p>
                     <p className="mt-2 text-ink/65">{r.summary}</p>
                   </Link>
@@ -282,7 +282,7 @@ function ProductFeature({ product: p, large }: { product: (typeof products)[numb
         <div className="mt-8 flex items-end justify-between gap-6">
           <p>
             <span className="display block text-5xl">{figure.value}</span>
-            <span className="mt-1 block text-sm text-ink/55">{figure.label}</span>
+            <span className="mt-1 block text-sm text-ink/65">{figure.label}</span>
           </p>
           <span className="grid size-10 place-items-center rounded-full bg-ink/5 text-ink/50 transition-colors duration-300 group-hover:bg-signal group-hover:text-white">
             <ArrowUpRight className="size-5" aria-hidden />

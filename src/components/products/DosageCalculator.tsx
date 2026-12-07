@@ -51,7 +51,7 @@ export function DosageCalculator({ productName, fluidLabel, mlPerLitre, presets 
           </p>
         </div>
       </div>
-      <p className="mt-6 text-xs text-bone/55">Based on the manufacturer treat rate of {mlPerLitre * 1000} ml per 1,000 litres. Always follow the product label.</p>
+      <p className="mt-6 text-xs text-bone/60">Based on the manufacturer treat rate of {mlPerLitre * 1000} ml per 1,000 litres. Always follow the product label.</p>
     </div>
   );
 }

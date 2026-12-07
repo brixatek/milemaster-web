@@ -17,7 +17,7 @@ export function PageHero({ crumbs, eyebrow, title, intro, aside, children, size 
   return (
     <section className="on-dark relative isolate overflow-hidden rounded-b-[2.5rem] bg-ink text-bone md:rounded-b-[3.5rem]">
       <div aria-hidden className="absolute -top-1/2 left-1/3 -z-10 size-[70vw] max-w-[1000px] rounded-full bg-[radial-gradient(closest-side,rgb(229_55_45/0.38),transparent)] blur-3xl" />
-      <div aria-hidden className="absolute top-0 -right-1/4 -z-10 size-[45vw] rounded-full bg-[radial-gradient(closest-side,rgb(233_162_59/0.16),transparent)] blur-3xl" />
+      <div aria-hidden className="absolute top-0 -right-1/4 -z-10 size-[45vw] rounded-full bg-[radial-gradient(closest-side,rgb(63_167_214/0.16),transparent)] blur-3xl" />
       <div aria-hidden className="blueprint absolute inset-0 -z-10 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
       <div className="container-x pt-[calc(var(--header-h)+2.5rem)] pb-14 md:pt-[calc(var(--header-h)+4rem)] md:pb-20">
         <Breadcrumbs items={crumbs} />

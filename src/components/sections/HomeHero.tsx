@@ -13,7 +13,7 @@ export function HomeHero() {
       {/* Aurora */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute -top-[30%] left-[35%] size-[80vw] max-w-[1100px] rounded-full bg-[radial-gradient(closest-side,rgb(229_55_45/0.45),transparent)] blur-3xl" />
-        <div className="absolute top-[30%] -right-[15%] size-[55vw] rounded-full bg-[radial-gradient(closest-side,rgb(233_162_59/0.22),transparent)] blur-3xl" />
+        <div className="absolute top-[30%] -right-[15%] size-[55vw] rounded-full bg-[radial-gradient(closest-side,rgb(63_167_214/0.22),transparent)] blur-3xl" />
         <div className="absolute -bottom-[25%] -left-[10%] size-[50vw] rounded-full bg-[radial-gradient(closest-side,rgb(120_20_14/0.5),transparent)] blur-3xl" />
         <div className="blueprint absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_60%_at_60%_40%,black,transparent)]" />
       </div>
@@ -57,7 +57,7 @@ export function HomeHero() {
                 </div>
               </dl>
             </div>
-            <figcaption className="mt-4 flex items-center gap-2 pl-3 text-sm text-bone/50">
+            <figcaption className="mt-4 flex items-center gap-2 pl-3 text-sm text-bone/60">
               <ArrowUpRight className="size-3.5" aria-hidden /> The X-Tend range
             </figcaption>
           </figure>

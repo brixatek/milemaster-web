@@ -13,7 +13,7 @@ export function ApplicationsShowcase({ items }: { items: ShowcaseItem[] }) {
   return (
     <div className="grid-12 gap-y-10">
       <div className="relative col-span-12 hidden aspect-[4/5] lg:col-span-5 lg:block">
-        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgb(12_14_17/0.5)]">
+        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgb(11_26_46/0.5)]">
           {items.map((item, i) => (
             <div
               key={item.slug}
@@ -30,7 +30,7 @@ export function ApplicationsShowcase({ items }: { items: ShowcaseItem[] }) {
       </div>
       <ol className="col-span-12 grid gap-3 lg:col-span-7 lg:pl-10">
         {items.map((item, i) => (
-          <li key={item.slug} className={cn("rounded-[1.75rem] transition-[background-color,box-shadow] duration-500", i === active ? "bg-white shadow-[0_24px_48px_-28px_rgb(12_14_17/0.25),0_0_0_1px_rgb(12_14_17/0.06)]" : "hover:bg-white/50")}>
+          <li key={item.slug} className={cn("rounded-[1.75rem] transition-[background-color,box-shadow] duration-500", i === active ? "bg-white shadow-[0_24px_48px_-28px_rgb(11_26_46/0.25),0_0_0_1px_rgb(11_26_46/0.06)]" : "hover:bg-white/50")}>
             <Link
               href={`/x-tend/applications/${item.slug}`}
               onMouseEnter={() => setActive(i)}

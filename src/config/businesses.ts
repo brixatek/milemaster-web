@@ -46,7 +46,7 @@ export const businesses: Business[] = [
     href: "/renewable-energy",
     status: "soon",
     icon: Sun,
-    accent: { badge: "bg-amber text-ink", glow: "from-amber/30" },
+    accent: { badge: "bg-sky text-ink", glow: "from-sky/30" },
     images: ["/media/hub/renewable-energy.jpg"],
   },
 ];
