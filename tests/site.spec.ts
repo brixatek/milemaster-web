@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { legacyRedirects } from "../src/config/redirects";
+import { legacyRedirects, movedRedirects } from "../src/config/redirects";
 
 const routes = [
-  "/", "/products", "/products/x-tend-diesel-conditioner", "/products/x-tend-petrol-booster", "/products/x-tend-oil-conditioner",
-  "/applications", "/applications/cars-buses-and-suvs", "/applications/boats-and-marine-vessels", "/applications/fleet-logistics",
-  "/applications/haulage-and-heavy-duty-equipment", "/applications/agriculture-and-farming", "/applications/generators",
-  "/industries", "/industries/fleets", "/industries/hospitals-health-care-facilities", "/industries/government-fleets-facilities",
-  "/industries/telecommunications-and-manufacturing", "/industries/hospitality",
-  "/services", "/services/fuel-storage-solutions", "/services/remote-fuel-monitoring",
-  "/resources", "/resources/fuel-storage", "/resources/carbon-emission-reduction", "/resources/lower-energy-tariffs",
-  "/resources/carbon-dioxide-produced-per-kilowatt-hour", "/resources/expectations-from-using-x-tend",
-  "/tests-and-testimonials", "/faq", "/where-to-buy", "/about", "/contact", "/request-a-quote", "/search?q=diesel", "/privacy", "/terms",
+  "/", "/x-tend", "/x-tend/products", "/x-tend/products/x-tend-diesel-conditioner", "/x-tend/products/x-tend-petrol-booster", "/x-tend/products/x-tend-oil-conditioner",
+  "/x-tend/applications", "/x-tend/applications/cars-buses-and-suvs", "/x-tend/applications/boats-and-marine-vessels", "/x-tend/applications/fleet-logistics",
+  "/x-tend/applications/haulage-and-heavy-duty-equipment", "/x-tend/applications/agriculture-and-farming", "/x-tend/applications/generators",
+  "/x-tend/industries", "/x-tend/industries/fleets", "/x-tend/industries/hospitals-health-care-facilities", "/x-tend/industries/government-fleets-facilities",
+  "/x-tend/industries/telecommunications-and-manufacturing", "/x-tend/industries/hospitality",
+  "/x-tend/services", "/x-tend/services/fuel-storage-solutions", "/x-tend/services/remote-fuel-monitoring",
+  "/x-tend/resources", "/x-tend/resources/fuel-storage", "/x-tend/resources/carbon-emission-reduction", "/x-tend/resources/lower-energy-tariffs",
+  "/x-tend/resources/carbon-dioxide-produced-per-kilowatt-hour", "/x-tend/resources/expectations-from-using-x-tend",
+  "/x-tend/tests-and-testimonials", "/x-tend/faq", "/x-tend/where-to-buy", "/x-tend/about", "/x-tend/contact", "/x-tend/request-a-quote", "/x-tend/search?q=diesel", "/privacy", "/terms",
 ];
 
 test.describe("routes", () => {
@@ -37,7 +37,7 @@ test.describe("routes", () => {
 
 test("every internal link on key pages resolves", async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const path of ["/", "/products", "/applications", "/tests-and-testimonials"]) {
+  for (const path of ["/", "/x-tend", "/x-tend/products", "/x-tend/applications", "/x-tend/tests-and-testimonials"]) {
     await page.goto(path);
     const hrefs = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")!.split("#")[0]!));
     hrefs.forEach((h) => h && seen.add(h));
@@ -56,8 +56,40 @@ test("legacy URLs redirect permanently", async ({ request }) => {
   }
 });
 
+test("moved X-Tend URLs redirect permanently to /x-tend", async ({ request }) => {
+  for (const r of movedRedirects.filter((x) => !x.source.includes(":"))) {
+    const res = await request.get(r.source, { maxRedirects: 0 });
+    expect(res.status(), r.source).toBe(308);
+    expect(res.headers()["location"], r.source).toBe(r.destination);
+  }
+  const deep = await request.get("/products/x-tend-petrol-booster", { maxRedirects: 0 });
+  expect(deep.headers()["location"]).toBe("/x-tend/products/x-tend-petrol-booster");
+});
+
+test.describe("business hub", () => {
+  test("lists live and upcoming businesses; a live tile opens its site", async ({ page }) => {
+    await page.goto("/");
+    const tiles = page.locator("#businesses");
+    await expect(tiles.getByRole("link", { name: /X-Tend/ })).toBeVisible();
+    await expect(tiles.getByText("Coming soon")).toBeVisible();
+    await expect(tiles.getByRole("link", { name: /Renewable Energy/ })).toHaveCount(0);
+    await tiles.getByRole("link", { name: /X-Tend/ }).click();
+    await expect(page).toHaveURL(/\/x-tend$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("never burns");
+  });
+});
+
+test("diesel dosage calculator matches the data-sheet table", async ({ page }) => {
+  await page.goto("/x-tend/products/x-tend-diesel-conditioner");
+  const input = page.getByLabel("Diesel volume (litres)");
+  for (const [litres, dose] of [["200", "60"], ["500", "150"], ["5000", "1.5"], ["20000", "6"]] as const) {
+    await input.fill(litres);
+    await expect(page.getByText("Diesel Conditioner required").locator("xpath=..")).toContainText(dose);
+  }
+});
+
 test("product filters narrow results and show an empty state", async ({ page }) => {
-  await page.goto("/products");
+  await page.goto("/x-tend/products");
   await expect(page.getByText("3 products")).toBeVisible();
   await page.getByRole("button", { name: "Petrol", exact: true }).click();
   await expect(page.getByText("1 product", { exact: true })).toBeVisible();
@@ -68,15 +100,15 @@ test("product filters narrow results and show an empty state", async ({ page }) 
 });
 
 test("site search returns contextual results", async ({ page }) => {
-  await page.goto("/search?q=injector");
+  await page.goto("/x-tend/search?q=injector");
   await expect(page.getByRole("status")).toContainText("result");
   await expect(page.getByRole("link", { name: /Diesel Conditioner/ }).first()).toBeVisible();
-  await page.goto("/search?q=qwertyuiop");
+  await page.goto("/x-tend/search?q=qwertyuiop");
   await expect(page.getByText(/Nothing matched/)).toBeVisible();
 });
 
 test("enquiry form validates on the client", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/x-tend/contact");
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Please enter your full name")).toBeVisible();
   await expect(page.getByText("Enter a valid email address")).toBeVisible();
@@ -97,9 +129,8 @@ test("enquiry API rejects invalid payloads and never fakes success", async ({ re
 });
 
 test.describe("navigation", () => {
-  test("desktop mega menu opens, links work and Escape closes it", async ({ page, isMobile }) => {
-    test.skip(isMobile, "desktop only");
-    await page.goto("/");
+  test("dock section card opens, links work and Escape closes it", async ({ page }) => {
+    await page.goto("/x-tend");
     const trigger = page.getByRole("button", { name: "Products" });
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -110,18 +141,23 @@ test.describe("navigation", () => {
     await expect(page).toHaveURL(/\/products\/x-tend-petrol-booster/);
   });
 
-  test("mobile menu opens and navigates", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "mobile only");
-    await page.goto("/");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const nav = page.getByRole("navigation", { name: "Mobile" });
-    await nav.getByText("Solutions", { exact: true }).click();
-    await nav.getByRole("link", { name: "Power Generation" }).click();
+  test("dock reaches nested pages", async ({ page }) => {
+    await page.goto("/x-tend");
+    await page.getByRole("button", { name: "Solutions" }).click();
+    await page.getByRole("region", { name: "Solutions" }).getByRole("link", { name: "Power Generation" }).click();
     await expect(page).toHaveURL(/\/applications\/generators/);
   });
 
-  test("search dialog submits to the results page", async ({ page }) => {
+  test("hub dock lists each business as an icon; the live one opens its site", async ({ page }) => {
     await page.goto("/");
+    const dock = page.getByRole("navigation", { name: "Primary" });
+    await expect(dock.getByRole("button", { name: /Renewable Energy — Coming soon/ })).toBeVisible();
+    await dock.getByRole("link", { name: "X-Tend" }).click();
+    await expect(page).toHaveURL(/\/x-tend$/);
+  });
+
+  test("search dialog submits to the results page", async ({ page }) => {
+    await page.goto("/x-tend");
     await page.getByRole("button", { name: "Search the site" }).click();
     await page.getByLabel("Search products, applications and resources").fill("generator");
     await page.keyboard.press("Enter");
@@ -130,7 +166,7 @@ test.describe("navigation", () => {
 });
 
 test("SEO essentials are present", async ({ page, request }) => {
-  await page.goto("/products/x-tend-diesel-conditioner");
+  await page.goto("/x-tend/products/x-tend-diesel-conditioner");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/products\/x-tend-diesel-conditioner$/);
   await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
   const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent!)["@type"]));

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Props = {
+  /** @deprecated numbering was retired in the modern redesign; accepted for compatibility */
   index?: string;
   eyebrow?: string;
   title: ReactNode;
@@ -15,15 +16,14 @@ type Props = {
 const sizes = { l: "text-display-l", m: "text-display-m", s: "text-display-s" };
 
 /** Editorial section heading: mono index + eyebrow, large display title, optional intro. */
-export function SectionHeading({ index, eyebrow, title, intro, as: Tag = "h2", size = "m", className, align = "stack" }: Props) {
+export function SectionHeading({ eyebrow, title, intro, as: Tag = "h2", size = "m", className, align = "stack" }: Props) {
   return (
     <div className={cn(align === "split" ? "grid-12 items-end gap-y-6" : "max-w-4xl", className)} data-reveal>
       <div className={cn(align === "split" && "col-span-12 lg:col-span-7")}>
-        {(index || eyebrow) && (
-          <p className="eyebrow mb-5 flex items-center gap-3 opacity-80">
-            {index && <span className="text-signal">{index}</span>}
-            {index && eyebrow && <span aria-hidden className="h-px w-8 bg-current opacity-40" />}
-            {eyebrow && <span>{eyebrow}</span>}
+        {eyebrow && (
+          <p className="eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-current/15 bg-current/[0.04] py-1.5 pr-4 pl-3 text-[0.8125rem]">
+            <span aria-hidden className="size-1.5 rounded-full bg-signal" />
+            <span className="opacity-80">{eyebrow}</span>
           </p>
         )}
         <Tag className={cn("display", sizes[size])}>{title}</Tag>

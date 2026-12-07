@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { legacyRedirects } from "./src/config/redirects";
+import { legacyRedirects, movedRedirects } from "./src/config/redirects";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -38,7 +38,7 @@ const config: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    return legacyRedirects;
+    return [...legacyRedirects, ...movedRedirects];
   },
 };
 

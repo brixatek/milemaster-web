@@ -75,7 +75,7 @@ export function productLd(p: { name: string; description: string; slug: string; 
     "@type": "Product",
     name: p.name,
     description: p.description,
-    url: absoluteUrl(`/products/${p.slug}`),
+    url: absoluteUrl(`/x-tend/products/${p.slug}`),
     brand: { "@type": "Brand", name: brand.name },
     ...(p.image ? { image: absoluteUrl(p.image) } : {}),
   };

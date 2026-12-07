@@ -62,7 +62,7 @@ export function SprayField() {
           />
         ))}
       </div>
-      <p className="eyebrow absolute bottom-24 left-[10%] hidden text-bone/60 lg:block">Fig. 01 — Clean injector, fine atomisation, complete burn</p>
+      
     </div>
   );
 }

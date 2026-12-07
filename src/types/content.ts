@@ -37,6 +37,8 @@ export type Product = {
   cautions?: string[];
   dosage?: { caption: string; head: [string, string]; rows: [string, string][]; steps?: { title: string; text: string }[] };
   properties?: { caption: string; head: string[]; rows: string[][] };
+  /** Linear dosing rule, only where the data sheet table is exactly proportional. */
+  calculator?: { fluidLabel: string; mlPerLitre: number };
   appliesTo: string[]; // application slugs
   media: MediaKey;
 };
