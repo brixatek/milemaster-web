@@ -3,7 +3,7 @@ import { legacyRedirects, movedRedirects } from "../src/config/redirects";
 
 const routes = [
   "/", "/x-tend", "/x-tend/products", "/x-tend/products/x-tend-diesel-conditioner", "/x-tend/products/x-tend-petrol-booster", "/x-tend/products/x-tend-oil-conditioner",
-  "/x-tend/applications", "/x-tend/applications/cars-buses-and-suvs", "/x-tend/applications/boats-and-marine-vessels", "/x-tend/applications/fleet-logistics",
+  "/x-tend/reduce-fuel-consumption", "/x-tend/applications", "/x-tend/applications/cars-buses-and-suvs", "/x-tend/applications/boats-and-marine-vessels", "/x-tend/applications/fleet-logistics",
   "/x-tend/applications/haulage-and-heavy-duty-equipment", "/x-tend/applications/agriculture-and-farming", "/x-tend/applications/generators",
   "/x-tend/industries", "/x-tend/industries/fleets", "/x-tend/industries/hospitals-health-care-facilities", "/x-tend/industries/government-fleets-facilities",
   "/x-tend/industries/telecommunications-and-manufacturing", "/x-tend/industries/hospitality",
