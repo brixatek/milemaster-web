@@ -9,6 +9,9 @@ type PageMeta = {
   noindex?: boolean;
 };
 
+export const hubTitle = "Milemaster Integrated Services";
+export const hubDescription = "Industrial solutions in fuel, lubrication and renewable energy. Explore the Milemaster businesses.";
+
 export function absoluteUrl(path = "/") {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -53,6 +56,18 @@ export function organizationLd() {
       addressCountry: company.address.countryCode,
     },
     ...(company.social.length ? { sameAs: company.social.map((s) => s.href) } : {}),
+  };
+}
+
+export function websiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    name: hubTitle,
+    url: site.url,
+    publisher: { "@id": absoluteUrl("/#organization") },
+    inLanguage: "en-NG",
   };
 }
 
