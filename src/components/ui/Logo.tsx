@@ -26,13 +26,16 @@ export function Logo({ className, tone = "light" }: { className?: string; tone?:
   );
 }
 
-/** Group wordmark for the Milemaster hub. */
+/** Group logo for the Milemaster hub. Artwork is white-on-transparent, so use it on dark surfaces. */
 export function MilemasterLogo({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <span aria-hidden className="grid size-8 place-items-center rounded-xl bg-signal font-display text-lg leading-none font-bold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]">M</span>
-      <span aria-hidden className="font-display text-[1.15rem] leading-none font-semibold tracking-tight">Milemaster</span>
-      <span className="sr-only">Milemaster Integrated Services</span>
-    </span>
+    <Image
+      src="/brand/milemaster-logo.png"
+      alt="Milemaster Integrated Services"
+      width={402}
+      height={112}
+      priority
+      className={cn("h-11 w-auto select-none", className)}
+    />
   );
 }
