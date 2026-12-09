@@ -96,6 +96,7 @@ export const primaryNav: NavGroup[] = [
     href: "/x-tend/applications",
     intro: "Applications by asset type, and the industries that depend on them.",
     links: [
+      { label: "Reduce Fuel Consumption", href: "/x-tend/reduce-fuel-consumption", description: "Improve efficiency, cut fuel cost" },
       { label: "Passenger & Commercial Vehicles", href: "/x-tend/applications/cars-buses-and-suvs" },
       { label: "Boats & Marine Vessels", href: "/x-tend/applications/boats-and-marine-vessels" },
       { label: "Fleet Logistics", href: "/x-tend/applications/fleet-logistics" },

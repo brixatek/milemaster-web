@@ -4,15 +4,16 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { brand, site } from "@/config/site";
-import { organizationLd } from "@/lib/seo";
+import { hubTitle, hubDescription, organizationLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.defaultTitle, template: site.titleTemplate },
-  description: site.defaultDescription,
-  applicationName: `${brand.name} by Milemaster`,
+  title: { default: hubTitle, template: "%s | Milemaster" },
+  description: hubDescription,
+  applicationName: "Milemaster Integrated Services",
   formatDetection: { telephone: false },
-  openGraph: { siteName: `${brand.name} · Milemaster Integrated Services`, locale: site.locale, type: "website" },
+  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Milemaster Integrated Services", locale: site.locale, type: "website" },
 };
 
 export const viewport: Viewport = {

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/x-tend", 0.95),
     entry("/x-tend/products", 0.9),
     ...products.map((p) => entry(`/x-tend/products/${p.slug}`, 0.9)),
+    entry("/x-tend/reduce-fuel-consumption", 0.9),
     entry("/x-tend/applications", 0.8),
     ...applications.map((a) => entry(`/x-tend/applications/${a.slug}`, 0.8)),
     entry("/x-tend/industries", 0.7),

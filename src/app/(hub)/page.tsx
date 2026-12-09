@@ -7,7 +7,8 @@ import { company, site } from "@/config/site";
 import { industries } from "@/content/industries";
 import { products } from "@/content/products";
 import { services } from "@/content/services";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { absoluteUrl, websiteLd } from "@/lib/seo";
 import { publicFileExists, resolveMedia } from "@/lib/media";
 import { cn } from "@/lib/cn";
 
@@ -53,6 +54,7 @@ export default function HubPage() {
 
   return (
     <>
+      <JsonLd data={websiteLd()} />
       {/* Hero */}
       <section className="on-dark relative isolate flex min-h-[82svh] items-center overflow-hidden bg-ink pt-[calc(var(--header-h)+2rem)] pb-24 text-bone">
         <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[68%]">
